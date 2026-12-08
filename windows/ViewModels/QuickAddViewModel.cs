@@ -55,6 +55,7 @@ public sealed partial class QuickAddViewModel : INotifyPropertyChanged
                 _ => null
             }
         };
+        task.SetMyDay(true);
 
         mainVm.Tasks.Insert(0, task);
         mainVm.AttachTaskPropertyChangedHandler(task);

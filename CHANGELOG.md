@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and this 
 
 ## [Unreleased]
 
+## [0.35.12] - 2026-12-08
+
+- Add tasks created from the quick add bubble to My Day and update Windows App SDK to 2.7.0.
+
 ## [0.35.11] - 2026-11-09
 
 - Make calendar reconnect actionable and update Windows App SDK to 2.6.5.
