@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and this 
 
 ## [Unreleased]
 
+## [0.35.13] - 2026-12-08
+
+- Make Hatch react to music and activities: the paperclip transforms into headphones while media plays, a pen and notebook while writing a task, a stopwatch during focus and a party popper when celebrating, with eyes that follow.
+
 ## [0.35.12] - 2026-12-08
 
 - Add tasks created from the quick add bubble to My Day and update Windows App SDK to 2.7.0.

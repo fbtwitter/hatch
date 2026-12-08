@@ -108,6 +108,22 @@ public sealed partial class MascotWindow
             _ = PlayBuiltInOnceAsync(ViewModel.AnimationState, _animationPlaybackVersion);
     }
 
+    private async Task PlayLoopAsync(double loopStart, int version)
+    {
+        try
+        {
+            if (loopStart > 0 && !_usingCustomAnimation) await LottiePlayer.PlayAsync(0, loopStart, looped: false);
+            if (!_animationClosed && version == _animationPlaybackVersion)
+                await LottiePlayer.PlayAsync(loopStart, 1, looped: true);
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (System.Runtime.InteropServices.COMException) when (_animationClosed || version != _animationPlaybackVersion)
+        {
+        }
+    }
+
     private async Task PlayBuiltInOnceAsync(MascotAnimationState state, int version)
     {
         try

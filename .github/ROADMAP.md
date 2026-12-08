@@ -13,6 +13,7 @@ the previous sub-50 MB idle target was disproven and is not a release gate. See
 
 | Task-flow update | Status |
 |---|---|
+| Paperclip transforms and music listening | Included in v0.35.13; the paperclip becomes headphones while media plays, a pen and notebook while writing a task, a stopwatch in focus and a party popper on celebration |
 | Quick add tasks in My Day and Windows App SDK 2.7.0 | Included in v0.35.12; bubble tasks join My Day and the SDK moves to the current stable release |
 | Unified calendar OAuth handoff | Included in v0.35.9; Google and Microsoft show the same Hatch-branded completion page after validated loopback callbacks |
 | Microsoft calendar connection status | Included in v0.35.8; show the connected state after sign-in and retain add-account access |

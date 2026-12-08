@@ -1,4 +1,6 @@
+using Hatch.Helpers;
 using Hatch.Models;
+using Hatch.Services;
 using Windows.Foundation.Metadata;
 using Windows.UI.ViewManagement;
 
@@ -10,6 +12,8 @@ public sealed partial class MascotViewModel
     private bool _isFocusActive;
     private bool _isFocusPaused;
     private bool _isPlanning;
+    private bool _isMediaPlaying;
+    private MediaPlaybackMonitor? _mediaMonitor;
     private bool _hasQuickAddDraft;
     private bool _hasMainTaskDraft;
     private bool _systemAnimationsEnabled = true;
@@ -24,6 +28,11 @@ public sealed partial class MascotViewModel
 
     private void InitializeAnimationSettings()
     {
+        if (!AppDataPath.IsUiTest)
+        {
+            _mediaMonitor = new MediaPlaybackMonitor(playing => _dispatcher.TryEnqueue(() => SetMediaPlaying(playing)));
+            _mediaMonitor.Start();
+        }
         _systemAnimationsEnabled = _animationSettings.AnimationsEnabled;
         // The event was introduced in 2004; Hatch also runs on Windows 10 1809.
         _listeningForAnimationSettings = ApiInformation.IsEventPresent(
@@ -37,6 +46,7 @@ public sealed partial class MascotViewModel
 
     private void DisposeAnimationSettings()
     {
+        _mediaMonitor?.Dispose();
         if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041) && _listeningForAnimationSettings)
             _animationSettings.AnimationsEnabledChanged -= OnSystemAnimationsChanged;
     }
@@ -60,6 +70,13 @@ public sealed partial class MascotViewModel
         if (_isFocusActive == active && _isFocusPaused == (active && paused)) return;
         _isFocusActive = active;
         _isFocusPaused = active && paused;
+        RefreshAnimationState();
+    }
+
+    public void SetMediaPlaying(bool playing)
+    {
+        if (_isMediaPlaying == playing) return;
+        _isMediaPlaying = playing;
         RefreshAnimationState();
     }
 
@@ -116,6 +133,7 @@ public sealed partial class MascotViewModel
             : _animationReaction ?? (IsTaskDraftActive ? MascotAnimationState.Thinking
                 : _isFocusActive ? (_isFocusPaused ? MascotAnimationState.Sleep : MascotAnimationState.Focus)
                 : _isPlanning ? MascotAnimationState.Thinking
+                : _isMediaPlaying ? MascotAnimationState.Listening
                 : _isResting ? MascotAnimationState.Sleep
                 : MascotAnimationState.Idle);
         if (_animationState != state)

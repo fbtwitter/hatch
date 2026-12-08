@@ -8,6 +8,8 @@
 //       Command:
 //           LottieGen -Language CSharp -Namespace Hatch.Animations -Public -WinUIVersion 3.0 -InputFile hatch-focus.json
 //
+//       Input file:
+//           hatch-focus.json (17780 bytes created 15:25+07:00 Dec 8 2026)
 //
 //       LottieGen source:
 //           http://aka.ms/Lottie
@@ -19,25 +21,25 @@
 // ____________________________________
 // |       Object stats       | Count |
 // |__________________________|_______|
-// | All CompositionObjects   |   104 |
+// | All CompositionObjects   |   130 |
 // |--------------------------+-------|
 // | Expression animators     |     1 |
-// | KeyFrame animators       |     3 |
+// | KeyFrame animators       |    10 |
 // | Reference parameters     |     1 |
 // | Expression operations    |     0 |
 // |--------------------------+-------|
-// | Animated brushes         |     - |
+// | Animated brushes         |     2 |
 // | Animated gradient stops  |     - |
 // | ExpressionAnimations     |     1 |
-// | PathKeyFrameAnimations   |     - |
+// | PathKeyFrameAnimations   |     1 |
 // |--------------------------+-------|
 // | ContainerVisuals         |     1 |
 // | ShapeVisuals             |     1 |
 // |--------------------------+-------|
-// | ContainerShapes          |     3 |
-// | CompositionSpriteShapes  |    15 |
+// | ContainerShapes          |     4 |
+// | CompositionSpriteShapes  |    17 |
 // |--------------------------+-------|
-// | Brushes                  |    10 |
+// | Brushes                  |    12 |
 // | Gradient stops           |     4 |
 // | CompositionVisualSurface |     - |
 // ------------------------------------
@@ -53,26 +55,26 @@ namespace Hatch.Animations
 {
     // Name:        Hatch · Focus
     // Frame rate:  30 fps
-    // Frame count: 120
-    // Duration:    4000.0 mS
-    // ____________________________________________________________________________________
-    // | Marker |          Constant           |    Start     | Duration |    Progress     |
-    // |        |         start | end         |  Frame |  mS |       mS |     start | end |
-    // |________|_______________|_____________|________|_____|__________|___________|_____|
-    // | focus  | M_focus_start | M_focus_end |    0.0 | 0.0 |   4000.0 | 0F        | 1d  |
-    // ------------------------------------------------------------------------------------
+    // Frame count: 134
+    // Duration:    4466.7 mS
+    // _________________________________________________________________________________________________
+    // | Marker |          Constant           |    Start     | Duration |           Progress           |
+    // |        |         start | end         |  Frame |  mS |       mS |     start | end              |
+    // |________|_______________|_____________|________|_____|__________|___________|__________________|
+    // | focus  | M_focus_start | M_focus_end |    0.0 | 0.0 |   4000.0 | 0F        | 0.89589552238806 |
+    // -------------------------------------------------------------------------------------------------
     sealed partial class Hatch_focus
         : Microsoft.UI.Xaml.Controls.IAnimatedVisualSource
         , Microsoft.UI.Xaml.Controls.IAnimatedVisualSource2
     {
-        // Animation duration: 4.000 seconds.
-        internal const long c_durationTicks = 40000000;
+        // Animation duration: 4.467 seconds.
+        internal const long c_durationTicks = 44666666;
 
         // Marker: focus.
         internal const float M_focus_start = 0F;
 
         // Marker: focus.
-        internal const float M_focus_end = 1F;
+        internal const float M_focus_end = 0.895895541F;
 
         public Microsoft.UI.Xaml.Controls.IAnimatedVisual TryCreateAnimatedVisual(Compositor compositor)
         {
@@ -95,7 +97,7 @@ namespace Hatch.Animations
         /// <summary>
         /// Gets the number of frames in the animation.
         /// </summary>
-        public double FrameCount => 120d;
+        public double FrameCount => 134d;
 
         /// <summary>
         /// Gets the frame rate of the animation.
@@ -105,7 +107,7 @@ namespace Hatch.Animations
         /// <summary>
         /// Gets the duration of the animation.
         /// </summary>
-        public TimeSpan Duration => TimeSpan.FromTicks(40000000);
+        public TimeSpan Duration => TimeSpan.FromTicks(44666666);
 
         /// <summary>
         /// Converts a zero-based frame number to the corresponding progress value denoting the
@@ -113,7 +115,7 @@ namespace Hatch.Animations
         /// </summary>
         public double FrameToProgress(double frameNumber)
         {
-            return frameNumber / 120d;
+            return frameNumber / 134d;
         }
 
         /// <summary>
@@ -145,22 +147,29 @@ namespace Hatch.Animations
             : Microsoft.UI.Xaml.Controls.IAnimatedVisual
             , Microsoft.UI.Xaml.Controls.IAnimatedVisual2
         {
-            const long c_durationTicks = 40000000;
+            const long c_durationTicks = 44666666;
             readonly Compositor _c;
             readonly ExpressionAnimation _reusableExpressionAnimation;
             AnimationController _animationController_0;
+            CompositionColorBrush _animatedColorBrush_TransparentAlmostMidnightBlue_000A3C8A_to_AlmostMidnightBlue_FF0A3C8A;
+            CompositionColorBrush _animatedColorBrush_TransparentWhite_to_SemiTransparentWhite;
             CompositionColorBrush _colorBrush_AlmostDarkSlateGray_FF292B35;
             CompositionColorBrush _colorBrush_SemiTransparentAlmostPeru_38DF815B;
             CompositionColorBrush _colorBrush_SemiTransparentWhite;
             CompositionContainerShape _containerShape_0;
             CompositionContainerShape _containerShape_1;
             CompositionContainerShape _containerShape_2;
-            CompositionPathGeometry _pathGeometry_2;
+            CompositionContainerShape _containerShape_3;
             CompositionPathGeometry _pathGeometry_3;
+            CompositionPathGeometry _pathGeometry_4;
+            CompositionSpriteShape _spriteShape_01;
             ContainerVisual _root;
             CubicBezierEasingFunction _cubicBezierEasingFunction_0;
             StepEasingFunction _holdThenStepEasingFunction;
+            StepEasingFunction _stepThenHoldEasingFunction;
+            Vector2KeyFrameAnimation _offsetVector2Animation;
             Vector2KeyFrameAnimation _scaleVector2Animation_0;
+            Vector2KeyFrameAnimation _scaleVector2Animation_1;
 
             void BindProperty(
                 CompositionObject target,
@@ -173,6 +182,31 @@ namespace Hatch.Animations
                 _reusableExpressionAnimation.Expression = expression;
                 _reusableExpressionAnimation.SetReferenceParameter(referenceParameterName, referencedObject);
                 target.StartAnimation(animatedPropertyName, _reusableExpressionAnimation);
+            }
+
+            ColorKeyFrameAnimation CreateColorKeyFrameAnimation(float initialProgress, Color initialValue, CompositionEasingFunction initialEasingFunction)
+            {
+                var result = _c.CreateColorKeyFrameAnimation();
+                result.Duration = TimeSpan.FromTicks(c_durationTicks);
+                result.InterpolationColorSpace = CompositionColorSpace.Rgb;
+                result.InsertKeyFrame(initialProgress, initialValue, initialEasingFunction);
+                return result;
+            }
+
+            PathKeyFrameAnimation CreatePathKeyFrameAnimation(float initialProgress, CompositionPath initialValue, CompositionEasingFunction initialEasingFunction)
+            {
+                var result = _c.CreatePathKeyFrameAnimation();
+                result.Duration = TimeSpan.FromTicks(c_durationTicks);
+                result.InsertKeyFrame(initialProgress, initialValue, initialEasingFunction);
+                return result;
+            }
+
+            ScalarKeyFrameAnimation CreateScalarKeyFrameAnimation(float initialProgress, float initialValue, CompositionEasingFunction initialEasingFunction)
+            {
+                var result = _c.CreateScalarKeyFrameAnimation();
+                result.Duration = TimeSpan.FromTicks(c_durationTicks);
+                result.InsertKeyFrame(initialProgress, initialValue, initialEasingFunction);
+                return result;
             }
 
             Vector2KeyFrameAnimation CreateVector2KeyFrameAnimation(float initialProgress, Vector2 initialValue, CompositionEasingFunction initialEasingFunction)
@@ -190,6 +224,14 @@ namespace Hatch.Animations
                 return result;
             }
 
+            CompositionSpriteShape CreateSpriteShape(CompositionGeometry geometry, Matrix3x2 transformMatrix, CompositionBrush fillBrush)
+            {
+                var result = _c.CreateSpriteShape(geometry);
+                result.TransformMatrix = transformMatrix;
+                result.FillBrush = fillBrush;
+                return result;
+            }
+
             AnimationController AnimationController_0()
             {
                 if (_animationController_0 != null) { return _animationController_0; }
@@ -200,8 +242,23 @@ namespace Hatch.Animations
             }
 
             // - - - - Layer aggregator
-            // - - Transforms: Golden egg shell
+            // - - Transforms: Stopwatch hand Offset:<128, 113.6>
             CanvasGeometry Geometry_0()
+            {
+                CanvasGeometry result;
+                using (var builder = new CanvasPathBuilder(null))
+                {
+                    builder.BeginFigure(new Vector2(0F, 0F));
+                    builder.AddLine(new Vector2(0F, -13F));
+                    builder.EndFigure(CanvasFigureLoop.Open);
+                    result = CanvasGeometry.CreatePath(builder);
+                }
+                return result;
+            }
+
+            // - - - - Layer aggregator
+            // - - Transforms: Golden egg shell
+            CanvasGeometry Geometry_1()
             {
                 CanvasGeometry result;
                 using (var builder = new CanvasPathBuilder(null))
@@ -220,7 +277,7 @@ namespace Hatch.Animations
 
             // - - - - Layer aggregator
             // - - Transforms: Soft shell highlight
-            CanvasGeometry Geometry_1()
+            CanvasGeometry Geometry_2()
             {
                 CanvasGeometry result;
                 using (var builder = new CanvasPathBuilder(null))
@@ -233,7 +290,7 @@ namespace Hatch.Animations
                 return result;
             }
 
-            CanvasGeometry Geometry_2()
+            CanvasGeometry Geometry_3()
             {
                 CanvasGeometry result;
                 using (var builder = new CanvasPathBuilder(null))
@@ -253,27 +310,56 @@ namespace Hatch.Animations
                 return result;
             }
 
-            CanvasGeometry Geometry_3()
+            // - Path
+            CanvasGeometry Geometry_4()
             {
                 CanvasGeometry result;
                 using (var builder = new CanvasPathBuilder(null))
                 {
                     builder.BeginFigure(new Vector2(104F, 147.199997F));
                     builder.AddCubicBezier(new Vector2(104F, 153.600006F), new Vector2(107.199997F, 156.800003F), new Vector2(113.599998F, 156.800003F));
-                    builder.AddLine(new Vector2(142.399994F, 156.800003F));
+                    builder.AddCubicBezier(new Vector2(113.599998F, 156.800003F), new Vector2(142.399994F, 156.800003F), new Vector2(142.399994F, 156.800003F));
                     builder.AddCubicBezier(new Vector2(148.800003F, 156.800003F), new Vector2(152F, 153.600006F), new Vector2(152F, 147.199997F));
-                    builder.AddLine(new Vector2(152F, 84.8000031F));
+                    builder.AddCubicBezier(new Vector2(152F, 147.199997F), new Vector2(152F, 84.8000031F), new Vector2(152F, 84.8000031F));
                     builder.AddCubicBezier(new Vector2(152F, 75.1999969F), new Vector2(147.199997F, 70.4000015F), new Vector2(137.600006F, 70.4000015F));
-                    builder.AddLine(new Vector2(118.400002F, 70.4000015F));
+                    builder.AddCubicBezier(new Vector2(137.600006F, 70.4000015F), new Vector2(118.400002F, 70.4000015F), new Vector2(118.400002F, 70.4000015F));
                     builder.AddCubicBezier(new Vector2(108.800003F, 70.4000015F), new Vector2(104F, 75.1999969F), new Vector2(104F, 84.8000031F));
-                    builder.AddLine(new Vector2(104F, 132.800003F));
+                    builder.AddCubicBezier(new Vector2(104F, 84.8000031F), new Vector2(104F, 132.800003F), new Vector2(104F, 132.800003F));
                     builder.AddCubicBezier(new Vector2(104F, 137.600006F), new Vector2(106.400002F, 140F), new Vector2(111.199997F, 140F));
                     builder.AddCubicBezier(new Vector2(116F, 140F), new Vector2(118.400002F, 137.600006F), new Vector2(118.400002F, 132.800003F));
-                    builder.AddLine(new Vector2(118.400002F, 94.4000015F));
+                    builder.AddCubicBezier(new Vector2(118.400002F, 132.800003F), new Vector2(118.400002F, 94.4000015F), new Vector2(118.400002F, 94.4000015F));
                     builder.AddCubicBezier(new Vector2(118.400002F, 89.5999985F), new Vector2(120.800003F, 87.1999969F), new Vector2(125.599998F, 87.1999969F));
-                    builder.AddLine(new Vector2(130.399994F, 87.1999969F));
+                    builder.AddCubicBezier(new Vector2(125.599998F, 87.1999969F), new Vector2(130.399994F, 87.1999969F), new Vector2(130.399994F, 87.1999969F));
                     builder.AddCubicBezier(new Vector2(135.199997F, 87.1999969F), new Vector2(137.600006F, 89.5999985F), new Vector2(137.600006F, 94.4000015F));
-                    builder.AddLine(new Vector2(137.600006F, 132.800003F));
+                    builder.AddCubicBezier(new Vector2(137.600006F, 94.4000015F), new Vector2(137.600006F, 132.800003F), new Vector2(137.600006F, 132.800003F));
+                    builder.EndFigure(CanvasFigureLoop.Open);
+                    result = CanvasGeometry.CreatePath(builder);
+                }
+                return result;
+            }
+
+            // - Path
+            CanvasGeometry Geometry_5()
+            {
+                CanvasGeometry result;
+                using (var builder = new CanvasPathBuilder(null))
+                {
+                    builder.BeginFigure(new Vector2(128F, 80.5999985F));
+                    builder.AddCubicBezier(new Vector2(128F, 80.5999985F), new Vector2(128F, 91.5999985F), new Vector2(128F, 91.5999985F));
+                    builder.AddCubicBezier(new Vector2(131.309998F, 91.5999985F), new Vector2(134.570007F, 92.3499985F), new Vector2(137.550003F, 93.7799988F));
+                    builder.AddCubicBezier(new Vector2(140.529999F, 95.2099991F), new Vector2(143.139999F, 97.3000031F), new Vector2(145.199997F, 99.8799973F));
+                    builder.AddCubicBezier(new Vector2(147.259995F, 102.459999F), new Vector2(148.710007F, 105.480003F), new Vector2(149.449997F, 108.699997F));
+                    builder.AddCubicBezier(new Vector2(150.190002F, 111.919998F), new Vector2(150.190002F, 115.279999F), new Vector2(149.449997F, 118.5F));
+                    builder.AddCubicBezier(new Vector2(148.710007F, 121.720001F), new Vector2(147.259995F, 124.739998F), new Vector2(145.199997F, 127.32F));
+                    builder.AddCubicBezier(new Vector2(143.139999F, 129.899994F), new Vector2(140.529999F, 131.990005F), new Vector2(137.550003F, 133.419998F));
+                    builder.AddCubicBezier(new Vector2(134.570007F, 134.850006F), new Vector2(131.309998F, 135.600006F), new Vector2(128F, 135.600006F));
+                    builder.AddCubicBezier(new Vector2(124.690002F, 135.600006F), new Vector2(121.43F, 134.850006F), new Vector2(118.449997F, 133.419998F));
+                    builder.AddCubicBezier(new Vector2(115.470001F, 131.990005F), new Vector2(112.860001F, 129.899994F), new Vector2(110.800003F, 127.32F));
+                    builder.AddCubicBezier(new Vector2(108.739998F, 124.739998F), new Vector2(107.290001F, 121.720001F), new Vector2(106.550003F, 118.5F));
+                    builder.AddCubicBezier(new Vector2(105.809998F, 115.279999F), new Vector2(105.809998F, 111.919998F), new Vector2(106.550003F, 108.699997F));
+                    builder.AddCubicBezier(new Vector2(107.290001F, 105.480003F), new Vector2(108.739998F, 102.459999F), new Vector2(110.800003F, 99.8799973F));
+                    builder.AddCubicBezier(new Vector2(112.860001F, 97.3000031F), new Vector2(115.470001F, 95.2099991F), new Vector2(118.449997F, 93.7799988F));
+                    builder.AddCubicBezier(new Vector2(121.43F, 92.3499985F), new Vector2(124.690002F, 91.5999985F), new Vector2(128F, 91.5999985F));
                     builder.EndFigure(CanvasFigureLoop.Open);
                     result = CanvasGeometry.CreatePath(builder);
                 }
@@ -282,7 +368,7 @@ namespace Hatch.Animations
 
             // - - - - Layer aggregator
             // - - Transforms: Friendly smile
-            CanvasGeometry Geometry_4()
+            CanvasGeometry Geometry_6()
             {
                 CanvasGeometry result;
                 using (var builder = new CanvasPathBuilder(null))
@@ -292,6 +378,56 @@ namespace Hatch.Animations
                     builder.EndFigure(CanvasFigureLoop.Open);
                     result = CanvasGeometry.CreatePath(builder);
                 }
+                return result;
+            }
+
+            // - - - Layer aggregator
+            // - Transforms: Stopwatch hand Offset:<128, 113.6>
+            // Color
+            ColorKeyFrameAnimation ColorAnimation_TransparentAlmostMidnightBlue_000A3C8A_to_AlmostMidnightBlue_FF0A3C8A()
+            {
+                // Frame 0.
+                var result = CreateColorKeyFrameAnimation(0F, Color.FromArgb(0x00, 0x0A, 0x3C, 0x8A), HoldThenStepEasingFunction());
+                // Frame 7.
+                // TransparentAlmostMidnightBlue_000A3C8A
+                result.InsertKeyFrame(0.0522388071F, Color.FromArgb(0x00, 0x0A, 0x3C, 0x8A), CubicBezierEasingFunction_0());
+                // Frame 13.
+                // AlmostMidnightBlue_FF0A3C8A
+                result.InsertKeyFrame(0.0970149264F, Color.FromArgb(0xFF, 0x0A, 0x3C, 0x8A), CubicBezierEasingFunction_0());
+                return result;
+            }
+
+            // - - - Layer aggregator
+            // - Transforms: Stopwatch face Offset:<128, 113.6>
+            // Color
+            ColorKeyFrameAnimation ColorAnimation_TransparentWhite_to_SemiTransparentWhite()
+            {
+                // Frame 0.
+                var result = CreateColorKeyFrameAnimation(0F, Color.FromArgb(0x00, 0xFF, 0xFF, 0xFF), HoldThenStepEasingFunction());
+                // Frame 4.
+                // TransparentWhite
+                result.InsertKeyFrame(0.0298507456F, Color.FromArgb(0x00, 0xFF, 0xFF, 0xFF), CubicBezierEasingFunction_0());
+                // Frame 10.
+                // SemiTransparentWhite
+                result.InsertKeyFrame(0.074626863F, Color.FromArgb(0xF2, 0xFF, 0xFF, 0xFF), CubicBezierEasingFunction_0());
+                return result;
+            }
+
+            // - - Layer aggregator
+            // Transforms: Stopwatch hand Offset:<128, 113.6>
+            CompositionColorBrush AnimatedColorBrush_TransparentAlmostMidnightBlue_000A3C8A_to_AlmostMidnightBlue_FF0A3C8A()
+            {
+                if (_animatedColorBrush_TransparentAlmostMidnightBlue_000A3C8A_to_AlmostMidnightBlue_FF0A3C8A != null) { return _animatedColorBrush_TransparentAlmostMidnightBlue_000A3C8A_to_AlmostMidnightBlue_FF0A3C8A; }
+                var result = _animatedColorBrush_TransparentAlmostMidnightBlue_000A3C8A_to_AlmostMidnightBlue_FF0A3C8A = _c.CreateColorBrush();
+                return result;
+            }
+
+            // - - Layer aggregator
+            // Transforms: Stopwatch face Offset:<128, 113.6>
+            CompositionColorBrush AnimatedColorBrush_TransparentWhite_to_SemiTransparentWhite()
+            {
+                if (_animatedColorBrush_TransparentWhite_to_SemiTransparentWhite != null) { return _animatedColorBrush_TransparentWhite_to_SemiTransparentWhite; }
+                var result = _animatedColorBrush_TransparentWhite_to_SemiTransparentWhite = _c.CreateColorBrush();
                 return result;
             }
 
@@ -397,60 +533,74 @@ namespace Hatch.Animations
                 var result = _containerShape_0 = _c.CreateContainerShape();
                 result.CenterPoint = new Vector2(128F, 228F);
                 var shapes = result.Shapes;
-                // Transforms: Golden egg shell
+                // Transforms: Stopwatch face Offset:<128, 113.6>
+                shapes.Add(SpriteShape_00());
+                // Transforms: Stopwatch hand Offset:<128, 113.6>
                 shapes.Add(SpriteShape_01());
-                // Transforms: Soft shell highlight
-                shapes.Add(SpriteShape_02());
-                // Transforms: Cracked seam
+                return result;
+            }
+
+            // Layer aggregator
+            CompositionContainerShape ContainerShape_1()
+            {
+                if (_containerShape_1 != null) { return _containerShape_1; }
+                var result = _containerShape_1 = _c.CreateContainerShape();
+                result.CenterPoint = new Vector2(128F, 228F);
+                var shapes = result.Shapes;
+                // Transforms: Golden egg shell
                 shapes.Add(SpriteShape_03());
-                // Transforms: Cracked seam
+                // Transforms: Soft shell highlight
                 shapes.Add(SpriteShape_04());
-                // Transforms: Blue enamel paperclip
+                // Transforms: Cracked seam
                 shapes.Add(SpriteShape_05());
-                // Transforms: Blue enamel paperclip
+                // Transforms: Cracked seam
                 shapes.Add(SpriteShape_06());
                 // Transforms: Blue enamel paperclip
                 shapes.Add(SpriteShape_07());
-                // Transforms: Warm cheeks
+                // Transforms: Blue enamel paperclip
                 shapes.Add(SpriteShape_08());
-                // Transforms: Warm cheeks
+                // Transforms: Blue enamel paperclip
                 shapes.Add(SpriteShape_09());
-                // Transforms: Friendly smile
+                // Transforms: Warm cheeks
                 shapes.Add(SpriteShape_10());
+                // Transforms: Warm cheeks
+                shapes.Add(SpriteShape_11());
+                // Transforms: Friendly smile
+                shapes.Add(SpriteShape_12());
                 // Transforms: right eye and catchlight
-                shapes.Add(ContainerShape_1());
-                // Transforms: left eye and catchlight
                 shapes.Add(ContainerShape_2());
+                // Transforms: left eye and catchlight
+                shapes.Add(ContainerShape_3());
                 return result;
             }
 
             // - Layer aggregator
             // Transforms for right eye and catchlight
-            CompositionContainerShape ContainerShape_1()
-            {
-                if (_containerShape_1 != null) { return _containerShape_1; }
-                var result = _containerShape_1 = _c.CreateContainerShape();
-                result.CenterPoint = new Vector2(152F, 173.600006F);
-                var shapes = result.Shapes;
-                // ShapeGroup: Eye
-                shapes.Add(SpriteShape_11());
-                // ShapeGroup: Eye
-                shapes.Add(SpriteShape_12());
-                return result;
-            }
-
-            // - Layer aggregator
-            // Transforms for left eye and catchlight
             CompositionContainerShape ContainerShape_2()
             {
                 if (_containerShape_2 != null) { return _containerShape_2; }
                 var result = _containerShape_2 = _c.CreateContainerShape();
-                result.CenterPoint = new Vector2(104F, 173.600006F);
+                result.CenterPoint = new Vector2(152F, 173.600006F);
                 var shapes = result.Shapes;
                 // ShapeGroup: Eye
                 shapes.Add(SpriteShape_13());
                 // ShapeGroup: Eye
                 shapes.Add(SpriteShape_14());
+                return result;
+            }
+
+            // - Layer aggregator
+            // Transforms for left eye and catchlight
+            CompositionContainerShape ContainerShape_3()
+            {
+                if (_containerShape_3 != null) { return _containerShape_3; }
+                var result = _containerShape_3 = _c.CreateContainerShape();
+                result.CenterPoint = new Vector2(104F, 173.600006F);
+                var shapes = result.Shapes;
+                // ShapeGroup: Eye
+                shapes.Add(SpriteShape_15());
+                // ShapeGroup: Eye
+                shapes.Add(SpriteShape_16());
                 return result;
             }
 
@@ -524,6 +674,16 @@ namespace Hatch.Animations
                 return result;
             }
 
+            // - - Layer aggregator
+            // Transforms: Stopwatch face Offset:<128, 113.6>
+            // .EllipseGeometry
+            CompositionEllipseGeometry Ellipse_19()
+            {
+                var result = _c.CreateEllipseGeometry();
+                result.Radius = new Vector2(19F, 19F);
+                return result;
+            }
+
             // - Layer aggregator
             // ShapeGroup: Shadow
             // .EllipseGeometry
@@ -552,24 +712,24 @@ namespace Hatch.Animations
             }
 
             // - - Layer aggregator
-            // Transforms: Golden egg shell
+            // Transforms: Stopwatch hand Offset:<128, 113.6>
             CompositionPathGeometry PathGeometry_0()
             {
                 return _c.CreatePathGeometry(new CompositionPath(Geometry_0()));
             }
 
             // - - Layer aggregator
-            // Transforms: Soft shell highlight
+            // Transforms: Golden egg shell
             CompositionPathGeometry PathGeometry_1()
             {
                 return _c.CreatePathGeometry(new CompositionPath(Geometry_1()));
             }
 
+            // - - Layer aggregator
+            // Transforms: Soft shell highlight
             CompositionPathGeometry PathGeometry_2()
             {
-                return (_pathGeometry_2 == null)
-                    ? _pathGeometry_2 = _c.CreatePathGeometry(new CompositionPath(Geometry_2()))
-                    : _pathGeometry_2;
+                return _c.CreatePathGeometry(new CompositionPath(Geometry_2()));
             }
 
             CompositionPathGeometry PathGeometry_3()
@@ -579,16 +739,50 @@ namespace Hatch.Animations
                     : _pathGeometry_3;
             }
 
-            // - - Layer aggregator
-            // Transforms: Friendly smile
             CompositionPathGeometry PathGeometry_4()
             {
-                return _c.CreatePathGeometry(new CompositionPath(Geometry_4()));
+                if (_pathGeometry_4 != null) { return _pathGeometry_4; }
+                var result = _pathGeometry_4 = _c.CreatePathGeometry();
+                return result;
+            }
+
+            // - - Layer aggregator
+            // Transforms: Friendly smile
+            CompositionPathGeometry PathGeometry_5()
+            {
+                return _c.CreatePathGeometry(new CompositionPath(Geometry_6()));
+            }
+
+            // - Layer aggregator
+            // ShapeGroup: Face
+            CompositionSpriteShape SpriteShape_00()
+            {
+                // Offset:<128, 113.6>
+                var geometry = Ellipse_19();
+                var result = CreateSpriteShape(geometry, new Matrix3x2(1F, 0F, 0F, 1F, 128F, 113.599998F), AnimatedColorBrush_TransparentWhite_to_SemiTransparentWhite());;
+                return result;
+            }
+
+            // - Layer aggregator
+            // ShapeGroup: Hand
+            CompositionSpriteShape SpriteShape_01()
+            {
+                // Offset:<128, 113.6>
+                if (_spriteShape_01 != null) { return _spriteShape_01; }
+                var result = _spriteShape_01 = CreateSpriteShape(PathGeometry_0(), new Matrix3x2(1F, 0F, 0F, 1F, 128F, 113.599998F));;
+                result.StrokeBrush = AnimatedColorBrush_TransparentAlmostMidnightBlue_000A3C8A_to_AlmostMidnightBlue_FF0A3C8A();
+                result.StrokeDashCap = CompositionStrokeCap.Round;
+                result.StrokeStartCap = CompositionStrokeCap.Round;
+                result.StrokeEndCap = CompositionStrokeCap.Round;
+                result.StrokeLineJoin = CompositionStrokeLineJoin.Round;
+                result.StrokeMiterLimit = 2F;
+                result.StrokeThickness = 3F;
+                return result;
             }
 
             // Layer aggregator
             // ShapeGroup: Shadow
-            CompositionSpriteShape SpriteShape_00()
+            CompositionSpriteShape SpriteShape_02()
             {
                 var result = _c.CreateSpriteShape(Ellipse_52x5());
                 result.FillBrush = ColorBrush_SemiTransparentAlmostDarkSlateGray_1E292B35();
@@ -597,9 +791,9 @@ namespace Hatch.Animations
 
             // - Layer aggregator
             // Vector contour
-            CompositionSpriteShape SpriteShape_01()
+            CompositionSpriteShape SpriteShape_03()
             {
-                var result = _c.CreateSpriteShape(PathGeometry_0());
+                var result = _c.CreateSpriteShape(PathGeometry_1());
                 result.FillBrush = LinearGradientBrush();
                 result.StrokeBrush = ColorBrush_AlmostDarkSlateGray_FF292B35();
                 result.StrokeDashCap = CompositionStrokeCap.Round;
@@ -613,9 +807,9 @@ namespace Hatch.Animations
 
             // - Layer aggregator
             // Vector contour
-            CompositionSpriteShape SpriteShape_02()
+            CompositionSpriteShape SpriteShape_04()
             {
-                var result = _c.CreateSpriteShape(PathGeometry_1());
+                var result = _c.CreateSpriteShape(PathGeometry_2());
                 result.StrokeBrush = ColorBrush_SemiTransparentAlmostCornsilk_91FFF8D6();
                 result.StrokeDashCap = CompositionStrokeCap.Round;
                 result.StrokeStartCap = CompositionStrokeCap.Round;
@@ -628,10 +822,10 @@ namespace Hatch.Animations
 
             // - Layer aggregator
             // Vector contour
-            CompositionSpriteShape SpriteShape_03()
+            CompositionSpriteShape SpriteShape_05()
             {
                 // Offset:<0, 1.8>
-                var result = CreateSpriteShape(PathGeometry_2(), new Matrix3x2(1F, 0F, 0F, 1F, 0F, 1.79999995F));;
+                var result = CreateSpriteShape(PathGeometry_3(), new Matrix3x2(1F, 0F, 0F, 1F, 0F, 1.79999995F));;
                 result.StrokeBrush = ColorBrush_SemiTransparentAlmostPeru_66BC822B();
                 result.StrokeDashCap = CompositionStrokeCap.Round;
                 result.StrokeStartCap = CompositionStrokeCap.Round;
@@ -644,9 +838,9 @@ namespace Hatch.Animations
 
             // - Layer aggregator
             // Vector contour
-            CompositionSpriteShape SpriteShape_04()
+            CompositionSpriteShape SpriteShape_06()
             {
-                var result = _c.CreateSpriteShape(PathGeometry_2());
+                var result = _c.CreateSpriteShape(PathGeometry_3());
                 result.StrokeBrush = ColorBrush_AlmostDarkSlateGray_FF292B35();
                 result.StrokeDashCap = CompositionStrokeCap.Round;
                 result.StrokeStartCap = CompositionStrokeCap.Round;
@@ -659,9 +853,9 @@ namespace Hatch.Animations
 
             // - Layer aggregator
             // Vector contour
-            CompositionSpriteShape SpriteShape_05()
+            CompositionSpriteShape SpriteShape_07()
             {
-                var result = _c.CreateSpriteShape(PathGeometry_3());
+                var result = _c.CreateSpriteShape(PathGeometry_4());
                 result.StrokeBrush = ColorBrush_AlmostDarkSlateBlue_FF174E91();
                 result.StrokeDashCap = CompositionStrokeCap.Round;
                 result.StrokeStartCap = CompositionStrokeCap.Round;
@@ -674,9 +868,9 @@ namespace Hatch.Animations
 
             // - Layer aggregator
             // Vector contour
-            CompositionSpriteShape SpriteShape_06()
+            CompositionSpriteShape SpriteShape_08()
             {
-                var result = _c.CreateSpriteShape(PathGeometry_3());
+                var result = _c.CreateSpriteShape(PathGeometry_4());
                 result.StrokeBrush = ColorBrush_AlmostDodgerBlue_FF1A73E8();
                 result.StrokeDashCap = CompositionStrokeCap.Round;
                 result.StrokeStartCap = CompositionStrokeCap.Round;
@@ -689,10 +883,10 @@ namespace Hatch.Animations
 
             // - Layer aggregator
             // Vector contour
-            CompositionSpriteShape SpriteShape_07()
+            CompositionSpriteShape SpriteShape_09()
             {
                 // Offset:<-1.1, -1.1>
-                var result = CreateSpriteShape(PathGeometry_3(), new Matrix3x2(1F, 0F, 0F, 1F, -1.10000002F, -1.10000002F));;
+                var result = CreateSpriteShape(PathGeometry_4(), new Matrix3x2(1F, 0F, 0F, 1F, -1.10000002F, -1.10000002F));;
                 result.StrokeBrush = ColorBrush_SemiTransparentAlmostPaleTurquoise_C6B8E0FF();
                 result.StrokeDashCap = CompositionStrokeCap.Round;
                 result.StrokeStartCap = CompositionStrokeCap.Round;
@@ -705,7 +899,7 @@ namespace Hatch.Animations
 
             // - Layer aggregator
             // ShapeGroup: Left cheek
-            CompositionSpriteShape SpriteShape_08()
+            CompositionSpriteShape SpriteShape_10()
             {
                 var result = _c.CreateSpriteShape(Ellipse_6p5x2p5_0());
                 result.FillBrush = ColorBrush_SemiTransparentAlmostPeru_38DF815B();
@@ -714,7 +908,7 @@ namespace Hatch.Animations
 
             // - Layer aggregator
             // ShapeGroup: Left cheek
-            CompositionSpriteShape SpriteShape_09()
+            CompositionSpriteShape SpriteShape_11()
             {
                 var result = _c.CreateSpriteShape(Ellipse_6p5x2p5_1());
                 result.FillBrush = ColorBrush_SemiTransparentAlmostPeru_38DF815B();
@@ -723,9 +917,9 @@ namespace Hatch.Animations
 
             // - Layer aggregator
             // Vector contour
-            CompositionSpriteShape SpriteShape_10()
+            CompositionSpriteShape SpriteShape_12()
             {
-                var result = _c.CreateSpriteShape(PathGeometry_4());
+                var result = _c.CreateSpriteShape(PathGeometry_5());
                 result.StrokeBrush = ColorBrush_AlmostDarkSlateGray_FF292B35();
                 result.StrokeDashCap = CompositionStrokeCap.Round;
                 result.StrokeStartCap = CompositionStrokeCap.Round;
@@ -739,7 +933,7 @@ namespace Hatch.Animations
             // - - Layer aggregator
             // Transforms: right eye and catchlight
             // ShapeGroup: Eye
-            CompositionSpriteShape SpriteShape_11()
+            CompositionSpriteShape SpriteShape_13()
             {
                 var result = _c.CreateSpriteShape(Ellipse_4p5x6p5_0());
                 result.FillBrush = ColorBrush_AlmostDarkSlateGray_FF292B35();
@@ -749,7 +943,7 @@ namespace Hatch.Animations
             // - - Layer aggregator
             // Transforms: right eye and catchlight
             // ShapeGroup: Eye
-            CompositionSpriteShape SpriteShape_12()
+            CompositionSpriteShape SpriteShape_14()
             {
                 var result = _c.CreateSpriteShape(Ellipse_1p3x1p55_0());
                 result.FillBrush = ColorBrush_SemiTransparentWhite();
@@ -759,7 +953,7 @@ namespace Hatch.Animations
             // - - Layer aggregator
             // Transforms: left eye and catchlight
             // ShapeGroup: Eye
-            CompositionSpriteShape SpriteShape_13()
+            CompositionSpriteShape SpriteShape_15()
             {
                 var result = _c.CreateSpriteShape(Ellipse_4p5x6p5_1());
                 result.FillBrush = ColorBrush_AlmostDarkSlateGray_FF292B35();
@@ -769,7 +963,7 @@ namespace Hatch.Animations
             // - - Layer aggregator
             // Transforms: left eye and catchlight
             // ShapeGroup: Eye
-            CompositionSpriteShape SpriteShape_14()
+            CompositionSpriteShape SpriteShape_16()
             {
                 var result = _c.CreateSpriteShape(Ellipse_1p3x1p55_1());
                 result.FillBrush = ColorBrush_SemiTransparentWhite();
@@ -795,15 +989,40 @@ namespace Hatch.Animations
                     : _cubicBezierEasingFunction_0;
             }
 
+            // Path
+            PathKeyFrameAnimation PathKeyFrameAnimation_0()
+            {
+                // Frame 0.
+                var result = CreatePathKeyFrameAnimation(0F, new CompositionPath(Geometry_4()), HoldThenStepEasingFunction());
+                // Frame 10.
+                result.InsertKeyFrame(0.074626863F, new CompositionPath(Geometry_5()), CubicBezierEasingFunction_0());
+                return result;
+            }
+
+            // - - Layer aggregator
+            // Transforms: Stopwatch hand Offset:<128, 113.6>
+            // Rotation
+            ScalarKeyFrameAnimation RotationAngleInDegreesScalarAnimation_0_to_360()
+            {
+                // Frame 0.
+                var result = CreateScalarKeyFrameAnimation(0F, 0F, StepThenHoldEasingFunction());
+                // Frame 14.
+                result.InsertKeyFrame(0.104477614F, 0F, HoldThenStepEasingFunction());
+                // Frame 134.
+                result.InsertKeyFrame(1F, 360F, CubicBezierEasingFunction_0());
+                return result;
+            }
+
             // Layer aggregator
             ShapeVisual ShapeVisual_0()
             {
                 var result = _c.CreateShapeVisual();
                 result.Size = new Vector2(256F, 256F);
                 var shapes = result.Shapes;
-                // ShapeGroup: Shadow
-                shapes.Add(SpriteShape_00());
                 shapes.Add(ContainerShape_0());
+                // ShapeGroup: Shadow
+                shapes.Add(SpriteShape_02());
+                shapes.Add(ContainerShape_1());
                 return result;
             }
 
@@ -815,34 +1034,57 @@ namespace Hatch.Animations
                 return result;
             }
 
+            StepEasingFunction StepThenHoldEasingFunction()
+            {
+                if (_stepThenHoldEasingFunction != null) { return _stepThenHoldEasingFunction; }
+                var result = _stepThenHoldEasingFunction = _c.CreateStepEasingFunction();
+                result.IsInitialStepSingleFrame = true;
+                return result;
+            }
+
+            // Offset
+            Vector2KeyFrameAnimation OffsetVector2Animation()
+            {
+                // Frame 0.
+                if (_offsetVector2Animation != null) { return _offsetVector2Animation; }
+                var result = _offsetVector2Animation = CreateVector2KeyFrameAnimation(0F, new Vector2(0F, 0F), HoldThenStepEasingFunction());
+                // Frame 10.
+                result.InsertKeyFrame(0.074626863F, new Vector2(0F, -3F), CubicBezierEasingFunction_0());
+                return result;
+            }
+
             // Scale
             Vector2KeyFrameAnimation ScaleVector2Animation_0()
             {
                 // Frame 0.
                 if (_scaleVector2Animation_0 != null) { return _scaleVector2Animation_0; }
-                var result = _scaleVector2Animation_0 = CreateVector2KeyFrameAnimation(0F, new Vector2(1F, 1F), HoldThenStepEasingFunction());
-                // Frame 92.
-                result.InsertKeyFrame(0.766666651F, new Vector2(1F, 1F), CubicBezierEasingFunction_0());
-                // Frame 96.
-                result.InsertKeyFrame(0.800000012F, new Vector2(1F, 0.119999997F), CubicBezierEasingFunction_0());
-                // Frame 99.
-                result.InsertKeyFrame(0.824999988F, new Vector2(1F, 0.119999997F), CubicBezierEasingFunction_0());
-                // Frame 104.
-                result.InsertKeyFrame(0.866666675F, new Vector2(1F, 1F), CubicBezierEasingFunction_0());
-                // Frame 120.
+                var result = _scaleVector2Animation_0 = CreateVector2KeyFrameAnimation(0F, new Vector2(1F, 1F), StepThenHoldEasingFunction());
+                // Frame 14.
+                result.InsertKeyFrame(0.104477614F, new Vector2(1F, 1F), HoldThenStepEasingFunction());
+                // Frame 74.
+                result.InsertKeyFrame(0.552238822F, new Vector2(1.00399995F, 1.00399995F), CubicBezierEasingFunction_0());
+                // Frame 134.
                 result.InsertKeyFrame(1F, new Vector2(1F, 1F), CubicBezierEasingFunction_0());
                 return result;
             }
 
-            // - Layer aggregator
             // Scale
             Vector2KeyFrameAnimation ScaleVector2Animation_1()
             {
                 // Frame 0.
-                var result = CreateVector2KeyFrameAnimation(0F, new Vector2(1F, 1F), HoldThenStepEasingFunction());
-                // Frame 60.
-                result.InsertKeyFrame(0.5F, new Vector2(1.00399995F, 1.00399995F), CubicBezierEasingFunction_0());
-                // Frame 120.
+                if (_scaleVector2Animation_1 != null) { return _scaleVector2Animation_1; }
+                var result = _scaleVector2Animation_1 = CreateVector2KeyFrameAnimation(0F, new Vector2(1F, 1F), StepThenHoldEasingFunction());
+                // Frame 14.
+                result.InsertKeyFrame(0.104477614F, new Vector2(1F, 1F), HoldThenStepEasingFunction());
+                // Frame 106.
+                result.InsertKeyFrame(0.791044772F, new Vector2(1F, 1F), CubicBezierEasingFunction_0());
+                // Frame 110.
+                result.InsertKeyFrame(0.820895493F, new Vector2(1F, 0.119999997F), CubicBezierEasingFunction_0());
+                // Frame 113.
+                result.InsertKeyFrame(0.843283594F, new Vector2(1F, 0.119999997F), CubicBezierEasingFunction_0());
+                // Frame 118.
+                result.InsertKeyFrame(0.880596995F, new Vector2(1F, 1F), CubicBezierEasingFunction_0());
+                // Frame 134.
                 result.InsertKeyFrame(1F, new Vector2(1F, 1F), CubicBezierEasingFunction_0());
                 return result;
             }
@@ -863,16 +1105,30 @@ namespace Hatch.Animations
 
             public void CreateAnimations()
             {
-                _containerShape_0.StartAnimation("Scale", ScaleVector2Animation_1(), AnimationController_0());
+                _animatedColorBrush_TransparentAlmostMidnightBlue_000A3C8A_to_AlmostMidnightBlue_FF0A3C8A.StartAnimation("Color", ColorAnimation_TransparentAlmostMidnightBlue_000A3C8A_to_AlmostMidnightBlue_FF0A3C8A(), AnimationController_0());
+                _animatedColorBrush_TransparentWhite_to_SemiTransparentWhite.StartAnimation("Color", ColorAnimation_TransparentWhite_to_SemiTransparentWhite(), AnimationController_0());
+                _containerShape_0.StartAnimation("Scale", ScaleVector2Animation_0(), AnimationController_0());
                 _containerShape_1.StartAnimation("Scale", ScaleVector2Animation_0(), AnimationController_0());
-                _containerShape_2.StartAnimation("Scale", ScaleVector2Animation_0(), AnimationController_0());
+                _containerShape_2.StartAnimation("Scale", ScaleVector2Animation_1(), AnimationController_0());
+                _containerShape_2.StartAnimation("Offset", OffsetVector2Animation(), AnimationController_0());
+                _containerShape_3.StartAnimation("Scale", ScaleVector2Animation_1(), AnimationController_0());
+                _containerShape_3.StartAnimation("Offset", OffsetVector2Animation(), AnimationController_0());
+                _pathGeometry_4.StartAnimation("Path", PathKeyFrameAnimation_0(), AnimationController_0());
+                _spriteShape_01.StartAnimation("RotationAngleInDegrees", RotationAngleInDegreesScalarAnimation_0_to_360(), AnimationController_0());
             }
 
             public void DestroyAnimations()
             {
+                _animatedColorBrush_TransparentAlmostMidnightBlue_000A3C8A_to_AlmostMidnightBlue_FF0A3C8A.StopAnimation("Color");
+                _animatedColorBrush_TransparentWhite_to_SemiTransparentWhite.StopAnimation("Color");
                 _containerShape_0.StopAnimation("Scale");
                 _containerShape_1.StopAnimation("Scale");
                 _containerShape_2.StopAnimation("Scale");
+                _containerShape_2.StopAnimation("Offset");
+                _containerShape_3.StopAnimation("Scale");
+                _containerShape_3.StopAnimation("Offset");
+                _pathGeometry_4.StopAnimation("Path");
+                _spriteShape_01.StopAnimation("RotationAngleInDegrees");
             }
 
         }

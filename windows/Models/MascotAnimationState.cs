@@ -8,5 +8,6 @@ public enum MascotAnimationState
     Celebrate,
     Focus,
     Sleep,
-    Drag
+    Drag,
+    Listening
 }

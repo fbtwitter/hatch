@@ -14,12 +14,17 @@ internal static class MascotAnimationSources
         MascotAnimationState.Focus => new Hatch_focus(),
         MascotAnimationState.Sleep => new Hatch_sleep(),
         MascotAnimationState.Drag => new Hatch_drag(),
+        MascotAnimationState.Listening => new Hatch_listening(),
         _ => new Hatch_idle()
     };
 
     internal static bool IsLooping(MascotAnimationState state) =>
-        state is MascotAnimationState.Idle or MascotAnimationState.Focus or MascotAnimationState.Drag;
+        state is MascotAnimationState.Idle or MascotAnimationState.Focus or MascotAnimationState.Drag or MascotAnimationState.Listening;
+
+    internal static double LoopStart(MascotAnimationState state) =>
+        state is MascotAnimationState.Listening or MascotAnimationState.Focus ? 14.0 / 134 : 0;
 
     internal static double StillProgress(MascotAnimationState state) =>
-        state is MascotAnimationState.Thinking or MascotAnimationState.Sleep ? 1 : 0;
+        state is MascotAnimationState.Thinking or MascotAnimationState.Sleep ? 1
+        : state is MascotAnimationState.Listening or MascotAnimationState.Focus ? 0.5 : 0;
 }
